@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit Your Profile</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      /* --- GLOBAL SETUP --- */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #0d1117; /* Deep rich black */
+        color: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      /* --- THE FORM CARD --- */
+      .form-card {
+        background-color: #161b22;
+        width: 100%;
+        max-width: 450px;
+        padding: 40px;
+        border-radius: 24px;
+        border: 1px solid #30363d;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .form-header h2 {
+        margin: 0 0 10px 0;
+        font-size: 28px;
+        color: #ffffff;
+      }
+
+      .form-header p {
+        margin: 0;
+        color: #8b949e;
+        font-size: 15px;
+      }
+
+      /* --- INPUT GROUPS --- */
+      .input-group {
+        margin-bottom: 24px;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #c9d1d9;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 14px 16px;
+        background-color: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        color: #ffffff;
+        font-size: 15px;
+        box-sizing: border-box;
+        transition: all 0.2s ease;
+      }
+
+      /* The glow effect when clicking an input */
+      .input-group input:focus {
+        outline: none;
+        border-color: #2dd4bf;
+        box-shadow: 0 0 10px 1px rgba(45, 212, 191, 0.2);
+      }
+
+      /* --- SUBMIT BUTTON --- */
+      .submit-btn {
+        width: 100%;
+        padding: 16px;
+        margin-top: 10px;
+        background: linear-gradient(135deg, #fbff18, #2dd4bf);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      /* The scale and shadow effect when hovering the button */
+      .submit-btn:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 15px 2px rgba(99, 102, 241, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-card">
+      <div class="form-header">
+        <a class="text-gray-500" href="/read">Go to Read Users.</a>
+        <p>Fill out to Update Users.</p>
+      </div>
+
+      <form action="/update/<%= users._id %>" method="POST">
+        <div class="input-group">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="John Doe"
+            required
+            value="<%= users.name %>"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="john@example.com"
+            required
+            value="<%= users.email %>"
+
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="imageUrl">Profile Image URL</label>
+          <input
+            type="url"
+            id="imageUrl"
+            name="imgageurl"
+            placeholder="https://example.com/image.jpg"
+            required
+            value="<%= users.imgageurl %>"
+
+          />
+        </div>
+
+        <button type="submit" class="submit-btn bg-yellow-400">Get Started</button>
+      </form>
+    </div>
+  </body>
+</html>
